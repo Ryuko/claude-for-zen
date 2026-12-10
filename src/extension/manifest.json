@@ -1,0 +1,27 @@
+{
+  "manifest_version": 2,
+  "name": "Claude for Zen",
+  "version": "0.2.0",
+  "description": "Connects Claude Code to Zen: Claude can read your tabs, navigate, click, fill in forms and take screenshots.",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "claude-for-zen@local",
+      "strict_min_version": "140.0",
+      "data_collection_permissions": { "required": ["none"] }
+    }
+  },
+  "permissions": ["nativeMessaging", "tabs", "tabGroups", "<all_urls>"],
+  "background": {
+    "scripts": ["background.js"],
+    "persistent": true
+  },
+  "browser_action": {
+    "default_title": "Claude for Zen",
+    "default_popup": "popup.html",
+    "default_icon": "icons/icon.svg"
+  },
+  "icons": {
+    "48": "icons/icon.svg",
+    "96": "icons/icon.svg"
+  }
+}

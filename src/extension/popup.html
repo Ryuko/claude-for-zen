@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Claude for Zen</title>
+  <style>
+    :root { color-scheme: light dark; --accent: #C96442; --ok: #2E7D32; --muted: #888; }
+    body { font: 13px/1.45 system-ui, -apple-system, sans-serif; margin: 0; padding: 14px 16px; width: 320px; }
+    h1 { font-size: 14px; margin: 0 0 10px; display: flex; align-items: center; gap: 8px; }
+    h1 img { width: 18px; height: 18px; }
+    .row { display: flex; gap: 8px; align-items: baseline; margin: 6px 0; }
+    .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--muted); flex: none; transform: translateY(1px); }
+    .dot.ok { background: var(--ok); }
+    .dot.warn { background: var(--accent); }
+    .muted { color: var(--muted); }
+    code { font: 11.5px ui-monospace, SFMono-Regular, Menlo, monospace; word-break: break-all; }
+    pre { font: 11.5px ui-monospace, SFMono-Regular, Menlo, monospace; white-space: pre-wrap; word-break: break-all;
+          background: rgba(127,127,127,.12); padding: 8px; border-radius: 6px; margin: 6px 0; }
+    button { margin-top: 10px; font: inherit; padding: 5px 12px; border-radius: 6px; border: 1px solid rgba(127,127,127,.4);
+             background: transparent; color: inherit; cursor: pointer; }
+    button:hover { border-color: var(--accent); }
+    .buttons { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+    .buttons button { margin-top: 6px; }
+    button.danger { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <h1><img src="icons/icon.svg" alt="">Claude for Zen <span id="version" class="muted"></span></h1>
+
+  <div class="row"><span id="host-dot" class="dot"></span><span id="host"></span></div>
+  <div class="row"><span id="clients-dot" class="dot"></span><span id="clients"></span></div>
+  <div class="row"><span class="dot warn"></span><span id="working"></span></div>
+
+  <div id="paused" class="hidden">
+    <p><strong>Claude is stopped.</strong> All its actions in Zen are refused until you resume.</p>
+  </div>
+
+  <div id="help" class="hidden">
+    <p>The native host is not installed or does not start. In the project folder:</p>
+    <pre>npm run install-host</pre>
+    <p class="muted">Then click "Reconnect". Log: <code>~/.claude-zen/host.log</code></p>
+  </div>
+
+  <div id="help-mcp" class="hidden">
+    <p>No Claude Code session is connected. Add the MCP server once and for all:</p>
+    <pre>claude mcp add -s user zen ~/.claude-zen/claude-zen-mcp.sh</pre>
+    <p class="muted">Then ask Claude Code, for example: "read the active tab in Zen".</p>
+  </div>
+
+  <div class="buttons">
+    <button id="stop" class="danger">Stop Claude</button>
+    <button id="resume" class="hidden">Resume</button>
+    <button id="release" class="hidden">Release tabs</button>
+    <button id="reconnect">Reconnect</button>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
